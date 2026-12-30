@@ -21,3 +21,14 @@ const API=(()=>{const sb=window.supabase.createClient(PROV?location.origin:DB_UR
   harMedia:async ids=>new Set(ok(await sb.from('media').select('id').in('id',ids)).map(x=>x.id)),
   idn:o=>[...new Set((JSON.stringify(o).match(/"[0-9a-f]{32}"/g)||[]).map(x=>x.slice(1,-1)))]};
  return A})();
+// Ungefär hur lång tid ett quiz tar i minuter: läsa frågan, tiden som går, visa svar och dela ut poäng
+const tidQ=d=>{if(!d||!Array.isArray(d.data))return 0;const n=(v,r)=>{v=+v;return Number.isFinite(v)&&v>0?v:r},A=x=>Array.isArray(x)?x:[],w=n(d.tw,0),lag=n(d.lag,5);let s=0;
+ for(const r of d.data){if(r.k=='stand'){s+=40;continue}if(r.k=='mob'){if(d.mob?.on)s+=90;continue}const I=A(r.i);if(!I.length)continue;s+=25;
+  for(const i of I){const t=n(i.t,0),c=Math.max(1,A(i.c).length),o=Math.max(1,A(i.o).length),T=(t||25)+w;switch(i.k){
+   case'text':case'media':s+=25;break;case'clues':case'bild':s+=12+w+c*(t||20)+25;break;
+   case'ord':s+=i.sl=='ar'?20+o*8+n(i.tt,60)+o*25:20+o*(t||20)+35;break;
+   case'vq':s+=15+n(+i.ve>+i.vs?i.ve-(+i.vs||0):0,20)*1.4+T+25;break;case'ljud':s+=10+(t||35)+25;break;
+   case'feud':s+=20+(t||0)+o*15;break;case'rita':s+=30+Math.min(n(i.rv,10),o)*75;break;case'task':s+=20+(t||120)+30;break;case'peek':s+=15+(t||60)+20;break;
+   case'bet':s+=30+10+T+30;break;case'lin':case'pro':case'tid':case'pris':s+=10+T+15+lag*3;break;default:s+=10+T+22}}}
+ return s/60};
+const tidT=d=>{const m=tidQ(d);if(!m)return'';const a=m<20?Math.max(1,Math.round(m)):Math.round(m/5)*5,h=Math.floor(a/60),r=a%60;return[h?h+' h':'',r?r+' min':''].filter(Boolean).join(' ')};
