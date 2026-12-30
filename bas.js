@@ -25,7 +25,7 @@ const API=(()=>{const sb=window.supabase.createClient(PROV?location.origin:DB_UR
 const tidQ=d=>{if(!d||!Array.isArray(d.data))return 0;const n=(v,r)=>{v=+v;return Number.isFinite(v)&&v>0?v:r},A=x=>Array.isArray(x)?x:[],w=n(d.tw,0),lag=n(d.lag,5);let s=0;
  for(const r of d.data){if(r.k=='stand'){s+=40;continue}if(r.k=='mob'){if(d.mob?.on)s+=90;continue}const I=A(r.i);if(!I.length)continue;s+=25;
   for(const i of I){const t=n(i.t,0),c=Math.max(1,A(i.c).length),o=Math.max(1,A(i.o).length),T=(t||25)+w;switch(i.k){
-   case'qr':s+=60;break;case'text':case'media':s+=25;break;case'clues':case'bild':s+=12+w+c*(t||20)+25;break;
+   case'qr':s+=60;break;case'text':case'media':s+=25;break;case'clues':case'bild':s+=12+w+(t||60)+25;break;
    case'ord':s+=i.sl=='ar'?20+o*8+n(i.tt,60)+o*25:20+o*(t||20)+35;break;
    case'vq':s+=15+n(+i.ve>+i.vs?i.ve-(+i.vs||0):0,20)*1.4+T+25;break;case'ljud':s+=10+(t||35)+25;break;
    case'feud':s+=20+(t||0)+o*15;break;case'rita':s+=30+Math.min(n(i.rv,10),o)*75;break;case'task':s+=20+(t||120)+30;break;case'peek':s+=15+(t||60)+20;break;
