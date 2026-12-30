@@ -12,7 +12,9 @@ const sb_=()=>sb||(sb=window.supabase.createClient(LOKAL?location.origin:URL_,NY
 async function rpc(f,o){const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{const r=await fetch((LOKAL?'':URL_+'/rest/v1')+'/rpc/'+f,{method:'POST',signal:c.signal,headers:{'content-type':'application/json',apikey:NYCKEL},body:JSON.stringify(o)});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 let rtt=1e9;
 function ta(d,t0){if(d&&d.now){const n=Date.now(),l=n-t0;if(l<=rtt+30){rtt=Math.min(rtt,l);skev=d.now-(t0+l/2)}}
- felr=0;$('#nat').hidden=true;if(d.fel=='saknas'||d.fel=='nyckel')return slut(d.fel);if(D&&d.rev<D.rev)return d;D=d;rita();return d}
+ felr=0;$('#nat').hidden=true;if(d.fel=='saknas'||d.fel=='nyckel')return slut(d.fel);if(D&&d.rev<D.rev)return d;D=d;rita();matt();return d}
+// Mätläge med ?mat i adressen: tid från värdens tryck till att den här skärmen visar frågan
+let mk='';const MAT=/mat/.test(location.search);function matt(){if(!MAT)return;const k=D.q+':'+D.s+':'+D.ends;if(D.s==1&&D.ends&&k!=mk&&mk)document.title='Fördröjning '+Math.round(Date.now()+skev-(D.ends-(D.t+1)*1000))+' ms, svarstid '+Math.round(rtt)+' ms, direktkanal '+(kanal?'på':'av');mk=k}
 let hamtar=false,igen=false;
 async function hamta(){if(hamtar){igen=true;return}hamtar=true;const t0=Date.now();try{ta(await rpc('hamta',{p_code:KOD,p_tok:roll=='spel'?TOK:null,p_host:roll=='styr'?HN:null}),t0)}catch{if(++felr>1)$('#nat').hidden=false}hamtar=false;if(igen){igen=false;hamta()}}
 async function gor(f,o){const t0=Date.now();for(let n=0;n<3;n++)try{return ta(await rpc(f,{p_code:KOD,...o}),t0)}catch{$('#nat').hidden=false;await new Promise(r=>setTimeout(r,500*(n+1)))}return null}
