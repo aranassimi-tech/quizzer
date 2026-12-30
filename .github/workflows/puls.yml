@@ -1,0 +1,9 @@
+name: Håll databasen vaken
+on:
+  schedule: [{cron: '17 5 * * 1,4'}]
+  workflow_dispatch:
+jobs:
+  puls:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST "https://gjnwnswgimbmejyrzthx.supabase.co/rest/v1/rpc/rum" -H "apikey: sb_publishable_gcLZIHFu3FPGOnCFV9VGgg_7fP64y8j" -H "content-type: application/json" -d '{"p_kod":"PULS0"}'
