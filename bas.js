@@ -6,6 +6,7 @@ const API=(()=>{const sb=window.supabase.createClient(PROV?location.origin:DB_UR
  const A={sb,
   rpc:async(f,o)=>ok(await sb.rpc(f,o)),
   vem:async()=>(await sb.auth.getSession()).data.session?.user||null,
+  konto:async id=>ok(await sb.from('konton').select('admin,sparrad').eq('id',id).maybeSingle()),
   lista:async bort=>ok(await(bort?q().select('id,titel,andrad,borta,data').not('borta','is',null).order('borta',{ascending:false}):q().select('id,titel,andrad,data').is('borta',null).order('andrad',{ascending:false}))),
   hamta:async(id,kol)=>{const d=ok(await q().select(kol).eq('id',id).maybeSingle());return d?d[kol]:null},
   spara:async(id,kol,v)=>{const d=ok(await q().update({[kol]:v}).eq('id',id).select('id'));if(!d.length)throw Error('Quizet finns inte längre')},
